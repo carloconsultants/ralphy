@@ -1,7 +1,7 @@
 {
 	"name": "ralphy-cli",
 	"version": "4.3.0",
-	"description": "Autonomous AI Coding Loop - Supports Claude Code, OpenCode, Codex, Cursor, Qwen-Code and Factory Droid",
+	"description": "Autonomous AI Coding Loop - Supports Claude Code, OpenCode, Codex, Cursor, Qwen-Code, GitHub Copilot CLI and Factory Droid",
 	"type": "module",
 	"main": "dist/index.js",
 	"bin": {
@@ -29,6 +29,7 @@
 		"cursor",
 		"codex",
 		"qwen",
+		"copilot",
 		"droid",
 		"cli"
 	],

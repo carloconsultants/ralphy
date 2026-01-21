@@ -84,6 +84,7 @@ ralphy --opencode   # OpenCode
 ralphy --cursor     # Cursor
 ralphy --codex      # Codex
 ralphy --qwen       # Qwen-Code
+ralphy --copilot    # GitHub Copilot CLI
 ralphy --droid      # Factory Droid
 ```
 
@@ -245,7 +246,7 @@ capabilities:
 ## Requirements
 
 **Required:**
-- AI CLI: [Claude Code](https://github.com/anthropics/claude-code), [OpenCode](https://opencode.ai/docs/), [Cursor](https://cursor.com), Codex, Qwen-Code, or [Factory Droid](https://docs.factory.ai/cli/getting-started/quickstart)
+- AI CLI: [Claude Code](https://github.com/anthropics/claude-code), [OpenCode](https://opencode.ai/docs/), [Cursor](https://cursor.com), Codex, Qwen-Code, [GitHub Copilot CLI](https://github.com/github/copilot-cli), or [Factory Droid](https://docs.factory.ai/cli/getting-started/quickstart)
 
 **npm version (`ralphy-cli`):**
 - Node.js 18+ or Bun
@@ -268,6 +269,7 @@ capabilities:
 | Codex | `codex` | N/A | tokens |
 | Cursor | `agent` | `--force` | duration |
 | Qwen | `qwen` | `--approval-mode yolo` | tokens |
+| Copilot | `copilot` | `--yolo` | N/A |
 | Droid | `droid exec` | `--auto medium` | duration |
 
 ---

@@ -4,6 +4,7 @@ const engines = [
   { name: "Cursor", flag: "--cursor" },
   { name: "Codex", flag: "--codex" },
   { name: "Qwen-Code", flag: "--qwen" },
+  { name: "GitHub Copilot CLI", flag: "--copilot" },
   { name: "Factory Droid", flag: "--droid" },
 ];
 

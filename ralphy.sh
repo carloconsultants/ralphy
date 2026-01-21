@@ -2,7 +2,7 @@
 
 # ============================================
 # Ralphy - Autonomous AI Coding Loop
-# Supports Claude Code, OpenCode, Codex, Cursor, Qwen-Code and Factory Droid
+# Supports Claude Code, OpenCode, Codex, Cursor, Qwen-Code, GitHub Copilot CLI and Factory Droid
 # Runs until PRD is complete
 # ============================================
 
@@ -27,7 +27,7 @@ AUTO_COMMIT=true
 # Runtime options
 SKIP_TESTS=false
 SKIP_LINT=false
-AI_ENGINE="claude"  # claude, opencode, cursor, codex, qwen, or droid
+AI_ENGINE="claude"  # claude, opencode, cursor, codex, qwen, copilot, or droid
 MODEL_OVERRIDE=""   # Override default model for any engine (e.g., "sonnet", "gpt-4o-mini")
 DRY_RUN=false
 MAX_ITERATIONS=0  # 0 = unlimited
@@ -649,6 +649,14 @@ run_brownfield_task() {
         --json \
         "$prompt" 2>&1 | tee "$output_file"
       ;;
+    copilot)
+      copilot --no-color \
+        --no-ask-user \
+        --stream off \
+        --yolo \
+        ${MODEL_OVERRIDE:+--model "$MODEL_OVERRIDE"} \
+        -p "$prompt" 2>&1 | tee "$output_file"
+      ;;
   esac
 
   local exit_code=$?
@@ -694,6 +702,7 @@ ${BOLD}AI ENGINE OPTIONS:${RESET}
   --cursor            Use Cursor agent
   --codex             Use Codex CLI
   --qwen              Use Qwen-Code
+  --copilot           Use GitHub Copilot CLI
   --droid             Use Factory Droid
   --model <name>      Override default model for any engine
                       Claude: sonnet, haiku, opus
@@ -814,6 +823,10 @@ parse_args() {
         ;;
       --qwen)
         AI_ENGINE="qwen"
+        shift
+        ;;
+      --copilot)
+        AI_ENGINE="copilot"
         shift
         ;;
       --droid)
@@ -1009,6 +1022,13 @@ check_requirements() {
         exit 1
       fi
       ;;
+    copilot)
+      if ! command -v copilot &>/dev/null; then
+        log_error "GitHub Copilot CLI not found."
+        log_info "Install from: https://github.com/github/copilot-cli"
+        exit 1
+      fi
+      ;;
     droid)
       if ! command -v droid &>/dev/null; then
         log_error "Factory Droid CLI not found. Install from https://docs.factory.ai/cli/getting-started/quickstart"
@@ -1019,7 +1039,7 @@ check_requirements() {
       if ! command -v claude &>/dev/null; then
         log_error "Claude Code CLI not found."
         log_info "Install from: https://github.com/anthropics/claude-code"
-        log_info "Or use another engine: --cursor, --opencode, --codex, --qwen"
+        log_info "Or use another engine: --cursor, --opencode, --codex, --qwen, --copilot"
         exit 1
       fi
       ;;
@@ -1663,6 +1683,21 @@ run_ai_command() {
         --output-last-message "$CODEX_LAST_MESSAGE_FILE" \
         "$prompt" > "$output_file" 2>&1 &
       ;;
+    copilot)
+      # Copilot CLI: run in non-interactive mode (-p). Wrap to emit a JSON error marker on non-zero exit.
+      (
+        copilot --no-color \
+          --no-ask-user \
+          --stream off \
+          --yolo \
+          ${MODEL_OVERRIDE:+--model "$MODEL_OVERRIDE"} \
+          -p "$prompt" > "$output_file" 2>&1
+        ec=$?
+        if [[ $ec -ne 0 ]]; then
+          echo "{\"type\":\"error\",\"message\":\"Copilot CLI exited with code $ec\"}" >> "$output_file"
+        fi
+      ) &
+      ;;
     *)
       # Claude Code: use existing approach
       claude --dangerously-skip-permissions \
@@ -1780,6 +1815,12 @@ parse_ai_result() {
         # Codex sometimes prefixes a generic completion line; drop it for readability.
         response=$(printf '%s' "$response" | sed '1{/^Task completed successfully\.[[:space:]]*$/d;}')
       fi
+      input_tokens=0
+      output_tokens=0
+      ;;
+    copilot)
+      # Copilot CLI output is plain text; treat the output as the response.
+      response="$result"
       input_tokens=0
       output_tokens=0
       ;;

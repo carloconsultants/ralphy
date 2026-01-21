@@ -72,6 +72,7 @@ ralphy --opencode   # OpenCode
 ralphy --cursor     # Cursor
 ralphy --codex      # Codex
 ralphy --qwen       # Qwen-Code
+ralphy --copilot    # GitHub Copilot CLI
 ralphy --droid      # Factory Droid
 ```
 
@@ -174,7 +175,7 @@ When enabled (and agent-browser is installed), the AI can:
 ## Requirements
 
 - Node.js 18+ or Bun
-- AI CLI: [Claude Code](https://github.com/anthropics/claude-code), [OpenCode](https://opencode.ai/docs/), [Cursor](https://cursor.com), Codex, Qwen-Code, or [Factory Droid](https://docs.factory.ai/cli/getting-started/quickstart)
+- AI CLI: [Claude Code](https://github.com/anthropics/claude-code), [OpenCode](https://opencode.ai/docs/), [Cursor](https://cursor.com), Codex, Qwen-Code, [GitHub Copilot CLI](https://github.com/github/copilot-cli), or [Factory Droid](https://docs.factory.ai/cli/getting-started/quickstart)
 - `gh` (optional, for GitHub issues / `--create-pr`)
 
 ## Links
